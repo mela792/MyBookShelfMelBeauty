@@ -13,7 +13,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.melbeauty.Servicio
+import com.example.melbeauty.domain.model.Servicio
+import com.example.melbeauty.ui.theme.Blanco
+import com.example.melbeauty.ui.theme.RosaSuave
+import com.example.melbeauty.ui.theme.TextoOscuro
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -22,17 +25,17 @@ fun AnadirServicioScreen(
     onGuardar: (Servicio) -> Unit
 ) {
 
-    val rosa = Color(0xFFF8BBD0)
-    val crema = Color(0xFFFFF8F0)
-    val marron = Color(0xFF5D4037)
+    val rosa = RosaSuave
+    val crema = Blanco
+    val marron = TextoOscuro
 
+    // Estados del formulario
     var nombre by remember { mutableStateOf("") }
     var descripcion by remember { mutableStateOf("") }
     var precio by remember { mutableStateOf("") }
     var categoria by remember { mutableStateOf("") }
 
     var expandido by remember { mutableStateOf(false) }
-
     var error by remember { mutableStateOf(false) }
 
     val categorias = listOf(
@@ -91,6 +94,7 @@ fun AnadirServicioScreen(
 
         Spacer(modifier = Modifier.height(15.dp))
 
+        // Seleccionar categoría
         ExposedDropdownMenuBox(
             expanded = expandido,
             onExpandedChange = {
@@ -135,6 +139,7 @@ fun AnadirServicioScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // Mensaje de error
         if (error) {
             Text(
                 text = "Completa todos los campos y escribe un precio válido",
@@ -145,6 +150,7 @@ fun AnadirServicioScreen(
             Spacer(modifier = Modifier.height(15.dp))
         }
 
+        // Guardar servicio
         Button(
             onClick = {
 
@@ -181,6 +187,8 @@ fun AnadirServicioScreen(
         }
 
         Spacer(modifier = Modifier.height(10.dp))
+
+        // Cancelar y volver
         Button(
             onClick = {
                 onVolver()

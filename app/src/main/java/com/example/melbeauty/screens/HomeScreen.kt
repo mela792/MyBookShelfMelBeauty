@@ -1,246 +1,206 @@
 package com.example.melbeauty.screens
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.melbeauty.Servicio
+import com.example.melbeauty.domain.model.Servicio
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-    fun HomeScreen(
-        usuario: String,
-        serviciosNuevos: List<Servicio>,
-        onVolver: () -> Unit,
-        onAnadirServicio: () -> Unit
-    ) {
+fun HomeScreen(
+    usuario: String,
+    serviciosNuevos: List<Servicio>,
+    onVolver: () -> Unit,
+    onAnadirServicio: () -> Unit
+) {
 
-    val rosa = Color(0xFFF8BBD0)
-    val crema = Color(0xFFFFF8F0)
-    val marron = Color(0xFF5D4037)
+    // Nueva paleta BeautyMap
+    val blanco = Color(0xFFFFFFFF)
+    val rosaClaro = Color(0xFFF8EAF0)
+    val rosaSuave = Color(0xFFD9AFC0)
+    val textoOscuro = Color(0xFF382D35)
+    val textoSecundario = Color(0xFF9A8991)
 
-    var categoria by remember { mutableStateOf("Todos") }
-
-    val servicios = listOf(
-        Servicio("Corte de pelo", "Lavado y corte", 15, "Peluquería"),
-        Servicio("Peinado", "Peinado para eventos", 20, "Peluquería"),
-        Servicio("Manicura", "Cuidado de uñas", 18, "Manicura"),
-        Servicio("Uñas de gel", "Aplicación de uñas de gel", 30, "Manicura"),
-        Servicio("Maquillaje", "Maquillaje para eventos", 35, "Maquillaje"),
-        Servicio("Limpieza facial", "Tratamiento facial", 25, "Tratamientos")
-    )
-
-    val todosServicios = servicios + serviciosNuevos
-
-    val serviciosFiltrados = if (categoria == "Todos") {
-        todosServicios
-    } else {
-        todosServicios.filter {
-            it.categoria == categoria
-        }
+    // Opción seleccionada del menú
+    var pantallaSeleccionada by remember {
+        mutableStateOf("Inicio")
     }
 
     Scaffold(
-        containerColor = crema,
+        containerColor = blanco,
 
+        // Encabezado
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "MelBeauty",
-                        color = marron
+                        text = "BeautyMap",
+                        color = textoOscuro
                     )
                 },
-
                 navigationIcon = {
-                    IconButton(
-                        onClick = { onVolver() }
-                    ) {
-                        Text(
-                            text = "←",
-                            fontSize = 24.sp,
-                            color = marron
+                    IconButton(onClick = onVolver) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Volver",
+                            tint = textoOscuro
                         )
                     }
                 },
-
                 actions = {
-
-                    IconButton(
-                        onClick = {
-                            categoria = "Todos"
-                        }
-                    ) {
-                        Text(
-                            text = "⌂",
-                            fontSize = 25.sp,
-                            color = marron
-                        )
-                    }
-
-                    IconButton(
-                        onClick = {
-                            onAnadirServicio()
-                        }
-                    ) {
-                        Text(
-                            text = "+",
-                            fontSize = 26.sp,
-                            color = marron
+                    IconButton(onClick = onAnadirServicio) {
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = "Añadir servicio",
+                            tint = textoOscuro
                         )
                     }
                 },
-
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = rosa
+                    containerColor = rosaClaro
                 )
             )
         },
 
+        // Menú inferior
         bottomBar = {
             NavigationBar(
-                containerColor = rosa
+                containerColor = blanco
             ) {
 
                 NavigationBarItem(
-                    selected = categoria == "Todos",
-                    onClick = { categoria = "Todos" },
-                    icon = { Text("🏠") },
-                    label = { Text("Todos") }
+                    selected = pantallaSeleccionada == "Inicio",
+                    onClick = {
+                        pantallaSeleccionada = "Inicio"
+                    },
+                    icon = {
+                        Icon(
+                            Icons.Default.Home,
+                            contentDescription = "Inicio"
+                        )
+                    },
+                    label = { Text("Inicio") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = textoOscuro,
+                        selectedTextColor = textoOscuro,
+                        indicatorColor = rosaClaro,
+                        unselectedIconColor = textoSecundario,
+                        unselectedTextColor = textoSecundario
+                    )
                 )
 
                 NavigationBarItem(
-                    selected = categoria == "Peluquería",
-                    onClick = { categoria = "Peluquería" },
-                    icon = { Text("✂") },
-                    label = { Text("Pelo") }
+                    selected = pantallaSeleccionada == "Mapa",
+                    onClick = {
+                        pantallaSeleccionada = "Mapa"
+                    },
+                    icon = {
+                        Icon(
+                            Icons.Default.Place,
+                            contentDescription = "Mapa"
+                        )
+                    },
+                    label = { Text("Mapa") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = textoOscuro,
+                        selectedTextColor = textoOscuro,
+                        indicatorColor = rosaClaro,
+                        unselectedIconColor = textoSecundario,
+                        unselectedTextColor = textoSecundario
+                    )
                 )
 
                 NavigationBarItem(
-                    selected = categoria == "Manicura",
-                    onClick = { categoria = "Manicura" },
-                    icon = { Text("💅") },
-                    label = { Text("Uñas") }
+                    selected = pantallaSeleccionada == "Citas",
+                    onClick = {
+                        pantallaSeleccionada = "Citas"
+                    },
+                    icon = {
+                        Icon(
+                            Icons.Default.DateRange,
+                            contentDescription = "Citas"
+                        )
+                    },
+                    label = { Text("Citas") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = textoOscuro,
+                        selectedTextColor = textoOscuro,
+                        indicatorColor = rosaClaro,
+                        unselectedIconColor = textoSecundario,
+                        unselectedTextColor = textoSecundario
+                    )
                 )
 
                 NavigationBarItem(
-                    selected = categoria == "Maquillaje",
-                    onClick = { categoria = "Maquillaje" },
-                    icon = { Text("💄") },
-                    label = { Text("Maquillaje") }
+                    selected = pantallaSeleccionada == "Favoritos",
+                    onClick = {
+                        pantallaSeleccionada = "Favoritos"
+                    },
+                    icon = {
+                        Icon(
+                            Icons.Default.FavoriteBorder,
+                            contentDescription = "Favoritos"
+                        )
+                    },
+                    label = { Text("Favoritos") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = textoOscuro,
+                        selectedTextColor = textoOscuro,
+                        indicatorColor = rosaClaro,
+                        unselectedIconColor = textoSecundario,
+                        unselectedTextColor = textoSecundario
+                    )
                 )
 
                 NavigationBarItem(
-                    selected = categoria == "Tratamientos",
-                    onClick = { categoria = "Tratamientos" },
-                    icon = { Text("✨") },
-                    label = { Text("Facial") }
+                    selected = pantallaSeleccionada == "Perfil",
+                    onClick = {
+                        pantallaSeleccionada = "Perfil"
+                    },
+                    icon = {
+                        Icon(
+                            Icons.Default.Person,
+                            contentDescription = "Perfil"
+                        )
+                    },
+                    label = { Text("Perfil") },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = textoOscuro,
+                        selectedTextColor = textoOscuro,
+                        indicatorColor = rosaClaro,
+                        unselectedIconColor = textoSecundario,
+                        unselectedTextColor = textoSecundario
+                    )
                 )
             }
         },
 
+        // Botón flotante
         floatingActionButton = {
             FloatingActionButton(
-                onClick = {
-                    onAnadirServicio()
-                },
-                containerColor = rosa
+                onClick = onAnadirServicio,
+                containerColor = rosaSuave
             ) {
-                Text(
-                    text = "+",
-                    fontSize = 28.sp,
-                    color = marron
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Añadir servicio",
+                    tint = textoOscuro
                 )
             }
         }
 
     ) { innerPadding ->
 
-        Column(
+        // Contenido vacío por ahora
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp)
-        ) {
-
-            Text(
-                text = "¡Bienvenida, $usuario!",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = marron
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Text(
-                text = "Tu espacio de belleza",
-                fontSize = 16.sp,
-                color = marron
-            )
-
-            Spacer(modifier = Modifier.height(25.dp))
-
-            Text(
-                text = "Nuestros servicios",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = marron
-            )
-
-            Spacer(modifier = Modifier.height(15.dp))
-
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(bottom = 80.dp)
-            ) {
-
-                items(serviciosFiltrados) { servicio ->
-
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFFFCE4EC)
-                        )
-                    ) {
-
-                        Column(
-                            modifier = Modifier.padding(16.dp)
-                        ) {
-
-                            Text(
-                                text = servicio.nombre,
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = marron
-                            )
-
-                            Spacer(modifier = Modifier.height(5.dp))
-
-                            Text(
-                                text = servicio.descripcion,
-                                fontSize = 14.sp,
-                                color = marron
-                            )
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            Text(
-                                text = "${servicio.precio} €",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = marron
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        )
     }
 }

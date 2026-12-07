@@ -6,7 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.melbeauty.Servicio
+import com.example.melbeauty.domain.model.Servicio
 import com.example.melbeauty.screens.LoginScreen
 import com.example.melbeauty.screens.HomeScreen
 import com.example.melbeauty.screens.AnadirServicioScreen

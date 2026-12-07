@@ -1,3 +1,4 @@
+
 package com.example.melbeauty.screens
 
 import android.app.Activity
@@ -10,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -21,16 +23,14 @@ import com.example.melbeauty.R
 
 @Composable
 fun LoginScreen(onLogin: (String) -> Unit) {
+    // Colores oficiales
+    val rosa = Color(0xFFD9AFC0)
+    val crema = Color(0xFFFFFFFF)
+    val marron = Color(0xFF382D35)
 
-    // Colores de MelBeauty
-    val rosa = Color(0xFFF8BBD0)
-    val crema = Color(0xFFFFF8F0)
-    val marron = Color(0xFF5D4037)
-
-    // Contexto para Toast y cerrar la aplicación
     val context = LocalContext.current
 
-    // Estados
+    // Estados del formulario
     var usuario by remember { mutableStateOf("") }
     var contrasena by remember { mutableStateOf("") }
     var mostrarContrasena by remember { mutableStateOf(false) }
@@ -49,22 +49,19 @@ fun LoginScreen(onLogin: (String) -> Unit) {
             verticalArrangement = Arrangement.Center
         ) {
 
-            Text(
-                text = "MelBeauty",
-                fontSize = 36.sp,
-                fontWeight = FontWeight.Bold,
-                color = marron
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Text(
-                text = "Tu espacio de belleza",
-                fontSize = 16.sp,
-                color = marron
+            // Logo centrado encima del formulario
+            Image(
+                painter = painterResource(
+                    id = R.drawable.logo_melbeauty
+                ),
+                contentDescription = "Logo de la aplicación",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(130.dp)
             )
 
             Spacer(modifier = Modifier.height(30.dp))
+
+            // Nombre de usuario
             TextField(
                 value = usuario,
                 onValueChange = { usuario = it },
@@ -75,6 +72,7 @@ fun LoginScreen(onLogin: (String) -> Unit) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Contraseña
             TextField(
                 value = contrasena,
                 onValueChange = { contrasena = it },
@@ -105,28 +103,35 @@ fun LoginScreen(onLogin: (String) -> Unit) {
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            Button(
-                onClick = {
-                    onLogin(usuario)
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = rosa
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Iniciar sesión", color = marron)
-            }
+            // Iniciar sesión
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Button(
-                onClick = {},
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = rosa
-                ),
-                modifier = Modifier.fillMaxWidth()
+            // Botones de iniciar sesión y registrarse
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("Registrarse", color = marron)
+
+                Button(
+                    onClick = {
+                        onLogin(usuario)
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = rosa
+                    ),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Iniciar sesión", color = marron)
+                }
+
+                Button(
+                    onClick = {},
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = rosa
+                    ),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Registrarse", color = marron)
+                }
             }
 
             Spacer(modifier = Modifier.height(25.dp))
@@ -142,6 +147,8 @@ fun LoginScreen(onLogin: (String) -> Unit) {
             )
 
             Spacer(modifier = Modifier.height(15.dp))
+
+            // Botones de redes sociales
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
@@ -179,26 +186,7 @@ fun LoginScreen(onLogin: (String) -> Unit) {
             }
         }
 
-        Text(
-            text = "MelBeauty | Versión 1.0 | Melanie",
-            fontSize = 12.sp,
-            color = marron,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 65.dp)
-        )
-
-        Image(
-            painter = painterResource(
-                id = R.drawable.logo_melbeauty
-            ),
-            contentDescription = "Logo MB",
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(top = 85.dp, start = 15.dp)
-                .size(70.dp)
-        )
-
+        // Botón X para cerrar la aplicación
         FloatingActionButton(
             onClick = {
                 (context as? Activity)?.finish()

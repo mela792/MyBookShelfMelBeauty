@@ -1,4 +1,4 @@
-package com.example.melbeauty
+package com.example.melbeauty.domain.model
 
 data class Servicio(
     val nombre: String,
@@ -6,4 +6,3 @@ data class Servicio(
     val precio: Int,
     val categoria: String
 )
-
